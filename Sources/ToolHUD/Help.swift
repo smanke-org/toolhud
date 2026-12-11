@@ -197,6 +197,7 @@ enum Help {
             .text("Settings › Activity shows how many actions ToolHUD has run: a total for the period, a graph by day, week or month, and the total since ToolHUD started counting. Hover over a bar to see its count."),
             .text("Every button you run from the HUD or the button pad counts, whether you click it or press its key, and so does each item you pick from another app's menu in ToolHUD's menu. Test This Button in Settings doesn't count."),
             .text("The graph starts at 7 days and widens to 30, 90 and 180 days, then a year, as you keep using ToolHUD. Only the numbers are kept, never which buttons you ran."),
+            .text("Below the graph, Day by Day shows a square for every day, darker on busier days, with your best day, actions per active day, longest streak and active days. Actions Add Up draws the running total, and Your Weekly Rhythm shows the average for each weekday, quiet days included. They cover the same period as the graph and follow the This Mac / All Macs switch. Hover over any of them for the numbers."),
             .heading("All your Macs"),
             .text("With \"Sync settings with your other Macs\" on, each Mac shares its counts through iCloud Drive, encrypted like your settings. The This Mac / All Macs switch chooses which the graph shows, and the All Macs list shows each Mac's total and when it last synced. The switch is kept on each Mac."),
         ]),

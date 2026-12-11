@@ -33,7 +33,7 @@ Requires macOS 26 or later.
 - **More ways to open it**: double-tap ⌘, ⌥, ⌃ or ⇧, rest the pointer in a screen corner, or use the Show ToolHUD action in the Shortcuts app.
 - **Shareable rings**: export your buttons, button pad and look to a `.toolhudring` file, and import one to keep or share.
 - **Your apps' menus**: while ToolHUD runs, our other apps can leave the menu bar and appear as submenus of ToolHUD's menu.
-- **Activity**: Settings › Activity graphs how many actions you've run, on this Mac or all your Macs. Only the numbers are kept, never which buttons you ran.
+- **Activity**: Settings › Activity graphs how many actions you've run, on this Mac or all your Macs, with a day-by-day heatmap, a running total and your weekly rhythm. Only the numbers are kept, never which buttons you ran.
 - **Encrypted sync**: your buttons, look, shortcut and triggers follow you to every Mac on the same iCloud account, end-to-end encrypted with your sync passphrase.
 - **Automation**: `toolhud://show` opens the HUD (`?ring=` an app's ring or a folder), `toolhud://repeat` runs the last action again, the Shortcuts app gets Show ToolHUD and Run ToolHUD's Last Action Again, and the `toolhud` command line lets scripts and AI agents edit buttons and drive the HUD.
 

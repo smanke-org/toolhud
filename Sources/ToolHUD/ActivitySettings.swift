@@ -4,6 +4,7 @@ import ToolHUDKit
 
 /// Settings › Activity: how many actions ToolHUD has run over time. The graph starts at a
 /// week and widens to 30, 90 and 180 days, then a year, as more days of data build up.
+/// Below it, the same period day by day, as a running total and by weekday (ActivityHabits).
 /// With settings sync on, it can add up every Mac that shares ToolHUD settings.
 struct ActivitySettings: View {
     @State private var store = ActivityStore.shared
@@ -63,6 +64,29 @@ struct ActivitySettings: View {
                 .padding(.vertical, 4)
             } footer: {
                 Text("Every button you run from the HUD or the button pad counts, by click or key, and so does each item you pick from another app's menu in ToolHUD's menu. The graph widens as you use ToolHUD: 7 days at first, then 30, 90 and 180 days, then a year. Only the numbers are kept, never which buttons you ran.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+
+            let days = ActivityDays(counts: log.counts(),
+                                    firstDay: log.firstDay.flatMap { ActivityLog.date(for: $0) },
+                                    range: range, today: now)
+            Section("Day by day in the \(range.title)") {
+                ActivityHeatmap(data: days)
+                    .padding(.vertical, 4)
+            }
+
+            Section("Actions add up") {
+                ActivityCumulative(data: days)
+                    .padding(.vertical, 4)
+            }
+
+            Section {
+                ActivityWeekdays(data: days)
+                    .padding(.vertical, 4)
+            } header: {
+                Text("Your weekly rhythm")
+            } footer: {
+                Text("The average number of actions on each weekday in the \(range.title), counting quiet days.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
