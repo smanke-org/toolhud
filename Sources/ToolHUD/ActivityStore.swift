@@ -41,7 +41,11 @@ final class ActivityStore {
         log.trim()
         save()
         ActivitySync.shared.localDidChange()
+        HabitPublisher.shared.countsDidChange()
     }
+
+    /// Launches per day ("yyyy-MM-dd" → count) for HabitLens: this Mac only.
+    func launchesPerDay() -> [String: Int] { log.days }
 
     private func save() {
         do {

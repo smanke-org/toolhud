@@ -29,6 +29,13 @@ enum QuitConfirmation {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem?
 
+    /// Actions per day for the HabitLens widget on iPhone; inert until the build carries the
+    /// HabitLens CloudKit container.
+    private func startHabitLens() {
+        HabitPublisher.defaults = Preferences.defaults
+        HabitPublisher.shared.start(app: "toolHUD") { ActivityStore.shared.launchesPerDay() }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.start()
         let mainMenu = AppPresence.mainMenu(appName: AppInfo.name, settingsTitle: "Settings…",
@@ -54,6 +61,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if AgentSocket.isTestRun {
             _ = Preferences.shared
             AgentSocket.listen { AgentRouter.handle($0) }
+            // HabitLens publishing in a test copy, only when asked (HABITLENS_DEBUG_PUBLISH=1).
+            if ProcessInfo.processInfo.environment["HABITLENS_DEBUG_PUBLISH"] == "1" { startHabitLens() }
             // TOOLHUD_TEST_SHORTCUTS: also the HUD shortcut (it opens nothing here) and the
             // ShortcutsLens report, on the test suite's settings, to test Change Shortcut.
             if ProcessInfo.processInfo.environment["TOOLHUD_TEST_SHORTCUTS"] != nil {
@@ -70,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if newInstall { SettingsSync.shared.adoptOnNewInstall() }
         SettingsSync.shared.start()
         ActivitySync.shared.start()
+        startHabitLens()
 
         HUDController.shared.start()
         HotKeyCenter.shared.apply()

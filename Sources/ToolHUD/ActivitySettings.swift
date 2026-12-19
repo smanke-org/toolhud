@@ -9,6 +9,7 @@ import ToolHUDKit
 struct ActivitySettings: View {
     @State private var store = ActivityStore.shared
     @State private var sync = ActivitySync.shared
+    @State private var habitLensOn = HabitPublisher.shared.isEnabled
     @State private var settingsSync = SettingsSync.shared
     @State private var hovered: Date?
     /// Whether the graph shows every Mac or only this one. Kept on each Mac, not synced.
@@ -91,9 +92,25 @@ struct ActivitySettings: View {
             }
 
             macsSection()
+            habitLensSection()
         }
         .formStyle(.grouped)
         .onAppear { sync.refresh() }
+    }
+
+    /// Sends the day-by-day numbers to HabitLens, the heatmap widget on iPhone. Shown only in
+    /// builds that carry the HabitLens CloudKit container.
+    @ViewBuilder
+    private func habitLensSection() -> some View {
+        if HabitPublisher.isProvisioned {
+            Section {
+                Toggle("Show in HabitLens on iPhone", isOn: $habitLensOn)
+                    .onChange(of: habitLensOn) { _, on in HabitPublisher.shared.isEnabled = on }
+            } footer: {
+                Text("Adds this Mac's launches per day to the HabitLens heatmap widget. Only the numbers and this Mac's name go to your iCloud, never what was opened.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
     }
 
     /// Every Mac's actions since it started counting, and all of them together, so a Mac
