@@ -890,6 +890,7 @@ struct SendToPicker: View {
     private var sendTargets: [SendTarget] {
         var targets = NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy == .regular && $0.bundleIdentifier != nil && $0.bundleIdentifier != Bundle.main.bundleIdentifier }
+            .onePerApp()
             .compactMap { app -> SendTarget? in
                 guard let id = app.bundleIdentifier else { return nil }
                 return .app(bundleID: id, name: app.localizedName ?? id)
@@ -943,6 +944,7 @@ final class MenuPathPicker: NSObject, NSMenuDelegate {
         let menu = NSMenu()
         let apps = NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy == .regular && $0.bundleIdentifier != Bundle.main.bundleIdentifier }
+            .onePerApp()
             .sorted { ($0.localizedName ?? "").localizedStandardCompare($1.localizedName ?? "") == .orderedAscending }
         for app in apps {
             let item = NSMenuItem(title: app.localizedName ?? app.bundleIdentifier ?? "App", action: nil, keyEquivalent: "")

@@ -87,6 +87,7 @@ final class MenuHubHost: NSObject, NSMenuDelegate {
                 guard let id = app.bundleIdentifier, id.hasPrefix("com.smanke."), id != Bundle.main.bundleIdentifier else { return false }
                 return MenuHub.portExists(MenuHub.appPortName(id))
             }
+            .onePerApp()
             .sorted { Self.name(of: $0).localizedStandardCompare(Self.name(of: $1)) == .orderedAscending }
     }
 
@@ -266,5 +267,22 @@ final class MenuHubHost: NSObject, NSMenuDelegate {
         guard let icon = icon?.copy() as? NSImage else { return nil }
         icon.size = NSSize(width: 16, height: 16)
         return icon
+    }
+}
+
+extension Array where Element == NSRunningApplication {
+    /// One entry per app. An app can run twice under one bundle ID (HabitLens's background
+    /// agent is a second copy of HabitLens), and each copy showed up as its own row. Keeps the
+    /// copy with a Dock icon or menu bar presence over a background one, else the oldest.
+    func onePerApp() -> [NSRunningApplication] {
+        var best: [String: NSRunningApplication] = [:]
+        var order: [String] = []
+        for app in self {
+            let key = app.bundleIdentifier ?? "pid-\(app.processIdentifier)"
+            guard let current = best[key] else { best[key] = app; order.append(key); continue }
+            func rank(_ a: NSRunningApplication) -> Int { a.activationPolicy == .prohibited ? 1 : 0 }
+            if rank(app) < rank(current) { best[key] = app }
+        }
+        return order.compactMap { best[$0] }
     }
 }
