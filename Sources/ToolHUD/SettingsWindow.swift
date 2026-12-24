@@ -49,6 +49,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             self.window = window
         }
         window?.title = selection.pane.title
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
         // After an update whose notes weren't seen yet.
@@ -339,6 +340,11 @@ struct GeneralSettings: View {
             AppearanceSection(appName: "ToolHUD") { SettingsSync.shared.localDidChange() }
             Section("Where ToolHUD appears") {
                 Toggle("Show in Dock", isOn: $presence.showInDock)
+                if !presence.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $presence.showInMenuBar)
                 if !presence.showInDock && !presence.showInMenuBar {
                     Text(AppPresence.hiddenEverywhereNote(appName: "ToolHUD", settingsName: "Settings"))
@@ -369,6 +375,7 @@ struct GeneralSettings: View {
                 LabeledContent("About") {
                     HStack {
                         Button("About ToolHUD") {
+                            AppPresence.willShowWindow()
                             NSApp.activate(ignoringOtherApps: true)
                             AppInfo.showAbout()
                         }
